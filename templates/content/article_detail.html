@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+
+{% block title %}{{ article.title }} | INS Virbahu Information Desk{% endblock %}
+{% block header_title %}{{ article.title }}{% endblock %}
+{% block header_subtitle %}Category: {{ article.category.name }}{% endblock %}
+
+{% block content %}
+<style>
+    .article-layout {
+        display: flex;
+        flex-direction: column;
+        gap: 1rem;
+        min-height: 100%;
+    }
+
+    .article-meta {
+        margin: 0;
+        color: #5b677a;
+        font-size: 1rem;
+        line-height: 1.6;
+    }
+
+    .article-body {
+        padding: 1.6rem 1.4rem 2rem;
+        border: 1px solid #d5e0ec;
+        border-radius: 1.15rem;
+        background: linear-gradient(180deg, #fbfdff 0%, #f4f8fc 100%);
+        color: #142033;
+        line-height: 1.95;
+        font-size: 1.16rem;
+        font-family: var(--font-reading);
+        white-space: pre-wrap;
+        box-shadow: 0 10px 22px rgba(20, 32, 51, 0.06);
+        overflow-wrap: break-word;
+    }
+
+    @media (min-width: 768px) {
+        .article-body {
+            padding: 2rem;
+            font-size: 1.22rem;
+        }
+    }
+</style>
+
+<section class="article-layout">
+    <p class="article-meta">
+        {% if article.category.parent %}
+        Parent category: {{ article.category.parent.name }}
+        {% else %}
+        Top-level category article
+        {% endif %}
+    </p>
+
+    {% if has_content %}
+    <article class="article-body">{{ article.content }}</article>
+    {% else %}
+    <p class="empty-state">This article does not have any content yet.</p>
+    {% endif %}
+</section>
+{% endblock %}

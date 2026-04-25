@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>{% block title %}Kiosk{% endblock %}</title>
+    <style>
+        :root {
+            color-scheme: light;
+            --font-ui: "Trebuchet MS", "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+            --font-reading: Georgia, "Times New Roman", serif;
+            --panel: rgba(255, 255, 255, 0.96);
+            --panel-border: rgba(198, 212, 228, 0.9);
+            --text: #142033;
+            --muted: #5b677a;
+            --accent: #0d3b66;
+            --accent-dark: #092744;
+            --footer-bg: rgba(235, 242, 249, 0.98);
+            --footer-height: 6.25rem;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html,
+        body {
+            margin: 0;
+            height: 100%;
+            font-family: var(--font-ui);
+            background:
+                radial-gradient(circle at top right, rgba(80, 137, 191, 0.22), transparent 24rem),
+                linear-gradient(180deg, #edf3f9 0%, #d7e4f1 100%);
+            color: var(--text);
+            scroll-behavior: smooth;
+        }
+
+        body {
+            overflow: hidden;
+        }
+
+        .kiosk-shell {
+            height: 100vh;
+            height: 100dvh;
+            display: flex;
+            flex-direction: column;
+            width: 100%;
+        }
+
+        .kiosk-header {
+            padding: calc(1rem + env(safe-area-inset-top)) 1.5rem 1rem;
+            background: linear-gradient(135deg, #0d3b66 0%, #14558f 100%);
+            color: #ffffff;
+            box-shadow: 0 6px 22px rgba(9, 39, 68, 0.18);
+            text-align: center;
+        }
+
+        .kiosk-header h1 {
+            margin: 0;
+            font-size: 1.9rem;
+            line-height: 1.15;
+            letter-spacing: 0.02em;
+            font-family: var(--font-ui);
+            font-weight: 700;
+        }
+
+        .kiosk-header p {
+            margin: 0.35rem 0 0;
+            font-size: 1rem;
+            color: rgba(255, 255, 255, 0.85);
+            font-family: var(--font-ui);
+        }
+
+        .kiosk-content {
+            flex: 1;
+            overflow-y: auto;
+            min-height: 0;
+            padding: 1.25rem 1.25rem 1.5rem;
+            -webkit-overflow-scrolling: touch;
+            scroll-behavior: smooth;
+        }
+
+        .content-panel {
+            min-height: 100%;
+            padding: 1.25rem;
+            background: var(--panel);
+            border: 1px solid var(--panel-border);
+            border-radius: 1.2rem;
+            box-shadow: 0 14px 30px rgba(20, 32, 51, 0.08);
+            backdrop-filter: blur(8px);
+        }
+
+        .kiosk-footer {
+            display: flex;
+            gap: 1rem;
+            flex-shrink: 0;
+            min-height: var(--footer-height);
+            padding: 0.9rem 1.25rem calc(0.9rem + env(safe-area-inset-bottom));
+            background: var(--footer-bg);
+            border-top: 1px solid rgba(184, 201, 221, 0.95);
+            box-shadow: 0 -8px 24px rgba(20, 32, 51, 0.08);
+            backdrop-filter: blur(14px);
+        }
+
+        .touch-button {
+            flex: 1;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 4.25rem;
+            padding: 0.9rem 1.2rem;
+            border: none;
+            border-radius: 1rem;
+            background: linear-gradient(180deg, #14558f 0%, #0d3b66 100%);
+            color: #ffffff;
+            font-size: 1.15rem;
+            font-weight: 600;
+            font-family: var(--font-ui);
+            text-decoration: none;
+            cursor: pointer;
+            box-shadow: 0 10px 20px rgba(13, 59, 102, 0.18);
+            transition: background-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .touch-button:active,
+        .touch-button:hover,
+        .touch-button:focus-visible {
+            background: linear-gradient(180deg, #103f6a 0%, #092744 100%);
+            transform: translateY(-1px);
+            box-shadow: 0 12px 24px rgba(9, 39, 68, 0.22);
+        }
+
+        .touch-button:focus-visible {
+            outline: 3px solid rgba(13, 59, 102, 0.25);
+            outline-offset: 2px;
+        }
+
+        .empty-state {
+            margin: 0;
+            padding: 1.1rem 1.15rem;
+            border-radius: 1rem;
+            background: #f3f6fa;
+            color: #425066;
+            font-size: 1rem;
+            line-height: 1.6;
+        }
+
+        @media (min-width: 768px) {
+            .kiosk-header {
+                padding-left: 2rem;
+                padding-right: 2rem;
+            }
+
+            .kiosk-content {
+                padding-left: 2rem;
+                padding-right: 2rem;
+            }
+
+            .kiosk-footer {
+                padding-left: 2rem;
+                padding-right: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="kiosk-shell">
+        <header class="kiosk-header">
+            <h1>{% block header_title %}INS Virbahu Information Desk{% endblock %}</h1>
+            <p>{% block header_subtitle %}Browse policies, articles, and categorized information{% endblock %}</p>
+        </header>
+
+        <main class="kiosk-content">
+            <section class="content-panel">
+                {% block content %}
+                <p>Content will appear here.</p>
+                {% endblock %}
+            </section>
+        </main>
+
+        <footer class="kiosk-footer">
+            <button type="button" class="touch-button" onclick="window.history.back();">Back</button>
+            <a href="/" class="touch-button">Home</a>
+        </footer>
+    </div>
+</body>
+</html>

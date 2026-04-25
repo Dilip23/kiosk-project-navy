@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+
+{% block title %}Home | INS Virbahu Information Desk{% endblock %}
+{% block header_title %}INS Virbahu Information Desk{% endblock %}
+{% block header_subtitle %}Select a category to browse articles and documents{% endblock %}
+
+{% block content %}
+<style>
+    .category-list {
+        display: flex;
+        flex-direction: column;
+        gap: 1rem;
+    }
+
+    .category-button {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 100%;
+        min-height: 5.5rem;
+        padding: 1.25rem;
+        border-radius: 1rem;
+        background: linear-gradient(180deg, #1f5d8c 0%, #0d3b66 100%);
+        color: #ffffff;
+        font-size: 1.35rem;
+        font-weight: 600;
+        text-align: center;
+        text-decoration: none;
+        box-shadow: 0 10px 18px rgba(13, 59, 102, 0.16);
+    }
+
+    .category-button:active,
+    .category-button:hover,
+    .category-button:focus-visible {
+        background: linear-gradient(180deg, #17496c 0%, #092744 100%);
+    }
+
+    .empty-state {
+        margin: 0;
+        padding: 1.5rem;
+        border-radius: 1rem;
+        background: #f3f6fa;
+        color: #425066;
+        font-size: 1.05rem;
+        text-align: center;
+    }
+</style>
+
+{% if root_categories %}
+<div class="category-list">
+    {% for category in root_categories %}
+    <a class="category-button" href="{% url 'content:category_detail' category.pk %}">
+        {{ category.name }}
+    </a>
+    {% endfor %}
+</div>
+{% else %}
+<p class="empty-state">No root categories are available yet. Add categories from the admin portal.</p>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+
+{% block title %}Notice | INS Virbahu Information Desk{% endblock %}
+{% block header_title %}INS Virbahu Information Desk{% endblock %}
+{% block header_subtitle %}Information screen{% endblock %}
+
+{% block content %}
+<style>
+    .message-box {
+        padding: 1.5rem;
+        border: 1px solid #d8e0eb;
+        border-radius: 1.1rem;
+        background: #f8fbff;
+        box-shadow: 0 10px 22px rgba(20, 32, 51, 0.06);
+    }
+
+    .message-box h2 {
+        margin: 0 0 0.75rem;
+        color: #0d3b66;
+        font-size: 1.5rem;
+    }
+
+    .message-box p {
+        margin: 0;
+        color: #425066;
+        font-size: 1.08rem;
+        line-height: 1.7;
+    }
+</style>
+
+<section class="message-box">
+    <h2>{{ message_title }}</h2>
+    <p>{{ message_text }}</p>
+</section>
+{% endblock %}
